@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Countdown to Manila</title>
+<meta name="claude:search" content="A pink pixel-art countdown timer to January 21, 2027 at 4:15 am Manila time, when a flight from Adelaide lands in Manila. Shows days, hours, minutes and seconds, with a tiny pixel plane flying toward a heart. Retro 8-bit look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffc2dd; --panel:#fff0f7; --ink:#5b1745; --hot:#ff4fa3; --soft:#ff9ccb; --sky:#ffe0ef;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#2a0f26; --panel:#4a1840; --ink:#ffd6ea; --hot:#ff6fb5; --soft:#a8396f; --sky:#3b1334;}
+}
+:root[data-theme="dark"]{--bg:#2a0f26; --panel:#4a1840; --ink:#ffd6ea; --hot:#ff6fb5; --soft:#a8396f; --sky:#3b1334;}
+*{box-sizing:border-box}
+html{height:100%}
+body{
+  margin:0; min-height:100%; background:var(--bg); color:var(--ink);
+  font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace;
+  line-height:1.7; image-rendering:pixelated;
+  background-image:
+    linear-gradient(45deg,var(--sky) 25%,transparent 25%,transparent 75%,var(--sky) 75%),
+    linear-gradient(45deg,var(--sky) 25%,transparent 25%,transparent 75%,var(--sky) 75%);
+  background-size:32px 32px; background-position:0 0,16px 16px;
+}
+main{max-width:640px; margin:0 auto; padding:28px 20px 40px; display:flex; flex-direction:column; gap:28px}
+.box{
+  background:var(--panel); position:relative; margin:4px;
+  box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),
+             8px 8px 0 0 var(--soft);
+}
+header.box{padding:24px 16px; text-align:center}
+h1{font-size:clamp(14px,4.6vw,22px); margin:0 0 14px; font-weight:400; line-height:1.5}
+.sub{font-size:clamp(8px,2.5vw,10px); margin:0}
+.hearts{display:flex; justify-content:center; gap:10px; margin-bottom:14px}
+.hearts svg{width:28px; height:auto; animation:bob 1.2s steps(2) infinite}
+.hearts svg:nth-child(2){animation-delay:.3s}
+.hearts svg:nth-child(3){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.clock{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.cell{padding:18px 4px 12px; text-align:center}
+.num{display:block; font-size:clamp(20px,7.4vw,40px); color:var(--hot); text-shadow:3px 3px 0 var(--ink); line-height:1.2}
+.lbl{display:block; margin-top:10px; font-size:clamp(6px,2vw,9px)}
+.track-wrap{padding:44px 16px 20px}
+.track{position:relative; height:12px; background:var(--sky); box-shadow:0 0 0 4px var(--ink)}
+.fill{height:100%; width:0; background:repeating-linear-gradient(90deg,var(--hot) 0 8px,var(--soft) 8px 12px)}
+.plane{position:absolute; top:-30px; left:0; width:48px; transform:translateX(-50%); transition:left 1s steps(8)}
+.goal{position:absolute; right:-14px; top:-34px; width:36px; animation:bob 1.2s steps(2) infinite}
+.ends{display:flex; justify-content:space-between; margin-top:22px; font-size:clamp(6px,2vw,8px)}
+.note{padding:16px; font-size:clamp(7px,2.2vw,9px); text-align:center; margin-bottom:8px}
+#done{display:none}
+.arrived #done{display:block}
+.arrived .clock,.arrived .note{display:none}
+#done{padding:28px 16px; text-align:center; font-size:clamp(14px,4.6vw,22px); line-height:1.6}
+@media (prefers-reduced-motion:reduce){
+  .hearts svg,.goal{animation:none} .plane{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="heart" viewBox="0 0 10 8" shape-rendering="crispEdges"><path fill="#5b1745" d="M2 0h2v1h-2zM6 0h2v1h-2zM1 1h1v1h-1zM4 1h2v1h-2zM8 1h1v1h-1zM0 2h1v2h-1zM9 2h1v2h-1zM1 4h1v1h-1zM8 4h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM4 7h2v1h-2z"/><path fill="#ff4fa3" d="M2 1h2v1h-2zM6 1h2v1h-2zM1 2h1v2h-1zM3 2h6v2h-6zM2 3h1v1h-1zM2 4h6v1h-6zM3 5h4v1h-4zM4 6h2v1h-2z"/><path fill="#ffd6ea" d="M2 2h1v1h-1z"/></symbol><symbol id="plane" viewBox="0 0 12 7" shape-rendering="crispEdges"><path fill="#5b1745" d="M2 0h2v1h-2zM2 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM6 2h4v1h-4zM0 3h1v1h-1zM11 3h1v1h-1zM1 4h1v1h-1zM10 4h1v1h-1zM2 5h8v1h-8zM4 6h1v1h-1zM6 6h1v1h-1z"/><path fill="#ffffff" d="M3 1h1v1h-1zM2 2h4v1h-4zM1 3h10v1h-10zM2 4h2v1h-2zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM5 6h1v1h-1z"/><path fill="#ff4fa3" d="M4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1z"/></symbol></svg>
+<main id="app">
+  <header class="box">
+    <div class="hearts"><svg viewBox="0 0 10 8"><use href="#heart"/></svg><svg viewBox="0 0 10 8"><use href="#heart"/></svg><svg viewBox="0 0 10 8"><use href="#heart"/></svg></div>
+    <h1>Landing in Manila</h1>
+    <p class="sub">Adelaide to Manila<br>Jan 21 at 4:15 am, Manila time</p>
+  </header>
+
+  <section class="clock" aria-live="off" aria-label="Time remaining">
+    <div class="box cell"><span class="num" id="d">--</span><span class="lbl">days</span></div>
+    <div class="box cell"><span class="num" id="h">--</span><span class="lbl">hours</span></div>
+    <div class="box cell"><span class="num" id="m">--</span><span class="lbl">mins</span></div>
+    <div class="box cell"><span class="num" id="s">--</span><span class="lbl">secs</span></div>
+  </section>
+
+  <section class="box track-wrap" aria-label="Journey progress">
+    <div class="track">
+      <div class="fill" id="fill"></div>
+      <div class="plane" id="plane"><svg viewBox="0 0 12 7"><use href="#plane"/></svg></div>
+      <div class="goal" id="goal"><svg viewBox="0 0 10 8"><use href="#heart"/></svg></div>
+    </div>
+    <div class="ends"><span>Adelaide</span><span>Manila</span></div>
+  </section>
+
+  <p class="box note" id="note">The live countdown needs a web browser. Open this page’s link in Safari or Chrome to see it tick. Landing Jan 21, 2027 at 4:15 am in Manila.</p>
+  <div class="box" id="done">You’re home.<br><br>Welcome back, love.</div>
+</main>
+
+<script>
+(function(){
+  var TARGET = new Date("2027-01-21T04:15:00+08:00").getTime();
+  var START  = new Date("2026-12-18T00:00:00+10:30").getTime();
+
+  function sprite(rows, map){
+    var rects = "", w = rows[0].length;
+    rows.forEach(function(r,y){
+      for(var x=0;x<r.length;x++){
+        var c = map[r[x]];
+        if(c) rects += '<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>';
+      }
+    });
+    return '<svg viewBox="0 0 '+w+' '+rows.length+'" shape-rendering="crispEdges" aria-hidden="true">'+rects+'</svg>';
+  }
+  var heart = sprite([
+    "..##..##..",
+    ".#pp##pp#.",
+    "#pwpppppp#",
+    "#pppppppp#",
+    ".#pppppp#.",
+    "..#pppp#..",
+    "...#pp#...",
+    "....##...."
+  ],{"#":"#5b1745",p:"#ff4fa3",w:"#ffd6ea"});
+  var plane = sprite([
+    "..##........",
+    "..#w#.......",
+    ".#wwww####..",
+    "#wwwwwwwwww#",
+    ".#wwpwpwpw#.",
+    "..########..",
+    "....#w#....."
+  ],{"#":"#5b1745",w:"#ffffff",p:"#ff4fa3"});
+
+
+  var el = {d:d_("d"),h:d_("h"),m:d_("m"),s:d_("s")};
+  function d_(id){return document.getElementById(id)}
+  function pad(n){return n<10?"0"+n:""+n}
+
+  function tick(){
+    var now = Date.now(), left = TARGET - now;
+    if(left <= 0){
+      document.getElementById("app").classList.add("arrived");
+      document.getElementById("fill").style.width = "100%";
+      document.getElementById("plane").style.left = "100%";
+      return;
+    }
+    var s = Math.floor(left/1000);
+    el.d.textContent = pad(Math.floor(s/86400));
+    el.h.textContent = pad(Math.floor(s%86400/3600));
+    el.m.textContent = pad(Math.floor(s%3600/60));
+    el.s.textContent = pad(s%60);
+
+    var pct = Math.min(1, Math.max(0, (now-START)/(TARGET-START)))*100;
+    document.getElementById("fill").style.width = pct+"%";
+    document.getElementById("plane").style.left = pct+"%";
+
+    var hrs = Math.floor(left/3600000);
+    document.getElementById("note").textContent = hrs + " hours until you’re in each other’s arms.";
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
